@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواعيد الأحداث اليومية - Lomita Medical Alliance</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #12163a;
+    --red: #c0131a;
+    --red-dark: #8b0d12;
+    --light: #f5f6fa;
+    --border: #d0d4e8;
+    --text: #1a1d2e;
+    --muted: #7a7f9a;
+    --white: #ffffff;
+    --row-alt: #f9fafc;
+  }
+
+  body {
+    font-family: 'Tajawal', 'Segoe UI', Arial, sans-serif;
+    background: #eef0f7;
+    min-height: 100vh;
+    padding: 24px 12px 40px;
+    color: var(--text);
+  }
+
+  /* ── CARD WRAPPER ─────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 6px 40px rgba(18,22,58,.13);
+    max-width: 1280px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ───────────────────────────────────── */
+  .header {
+    background: var(--white);
+    padding: 22px 32px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    border-bottom: 3px solid var(--navy);
+    position: relative;
+  }
+
+  .logo-star { font-size: 54px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(192,19,26,.3)); }
+
+  .header-center { text-align: center; }
+
+  .header-title {
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 800;
+    color: var(--navy);
+    cursor: pointer;
+    border-bottom: 2px dashed transparent;
+    transition: border-color .2s;
+    display: inline-block;
+    padding: 2px 4px;
+    border-radius: 4px;
+  }
+  .header-title:hover { border-color: var(--red); background: #fff5f5; }
+
+  .header-divider {
+    display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px;
+  }
+  .divider-line { height: 2px; width: 50px; background: var(--red); border-radius: 1px; }
+
+  .header-subtitle {
+    font-size: 11px; letter-spacing: 3px; color: var(--muted);
+    cursor: pointer; padding: 2px 6px; border-radius: 3px;
+    border-bottom: 1px dashed transparent; transition: all .2s;
+  }
+  .header-subtitle:hover { border-color: var(--muted); background: #f5f5f5; }
+
+  .header-sep { width: 3px; height: 60px; background: var(--red); border-radius: 2px; margin: 0 8px; }
+
+  .logo-brand { font-size: 38px; font-weight: 800; color: var(--red); letter-spacing: 1px; }
+
+  /* inline edit input */
+  .inline-input {
+    font-family: 'Tajawal', sans-serif;
+    font-size: inherit; font-weight: inherit; color: inherit;
+    border: 2px solid var(--red);
+    border-radius: 6px;
+    padding: 2px 10px;
+    outline: none;
+    background: #fff9f9;
+    text-align: center;
+    direction: rtl;
+    width: 100%;
+  }
+
+  /* ── TOOLBAR ──────────────────────────────────── */
+  .toolbar {
+    background: var(--light);
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .toolbar span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .btn {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 13px; font-weight: 700;
+    border: none; border-radius: 7px;
+    padding: 7px 18px; cursor: pointer;
+    transition: transform .1s, box-shadow .1s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--navy); color: var(--white); }
+  .btn-danger  { background: var(--red);  color: var(--white); }
+  .btn-ghost   { background: var(--white); color: var(--navy); border: 1.5px solid var(--navy); }
+
+  /* ── TABLE ────────────────────────────────────── */
+  .table-wrap { overflow-x: auto; padding: 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 860px;
+  }
+
+  thead tr { background: var(--navy); }
+
+  th {
+    padding: 12px 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid #252a52;
+    white-space: nowrap;
+  }
+  th.time-col { width: 96px; min-width: 86px; }
+  th.del-col  { width: 38px; min-width: 38px; background: #0e1130; }
+
+  tbody tr:nth-child(even) { background: var(--row-alt); }
+  tbody tr:hover { background: #eef0fb; }
+
+  td {
+    padding: 7px 5px;
+    text-align: center;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    vertical-align: middle;
+  }
+
+  td.time-cell {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    direction: ltr;
+    background: var(--light) !important;
+    cursor: pointer;
+    white-space: nowrap;
+    min-width: 86px;
+  }
+  td.time-cell:hover { background: #e8eaf6 !important; }
+
+  td.event-cell {
+    cursor: pointer;
+    min-width: 110px;
+    transition: filter .12s;
+  }
+  td.event-cell:hover { filter: brightness(.93); }
+  td.event-cell.empty { color: #ccc; font-size: 20px; background: transparent !important; }
+
+  td.del-cell {
+    background: #fafbff !important;
+    padding: 0;
+    width: 38px;
+  }
+  .del-row-btn {
+    background: none; border: none; color: #d32f2f;
+    font-size: 20px; cursor: pointer; width: 100%; height: 100%;
+    padding: 6px; line-height: 1;
+    transition: background .15s;
+  }
+  .del-row-btn:hover { background: #fdecea; }
+
+  /* ── DROPDOWN PICKER ──────────────────────────── */
+  .picker {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 999;
+    background: var(--white);
+    border: 2px solid var(--navy);
+    border-radius: 10px;
+    box-shadow: 0 10px 36px rgba(18,22,58,.22);
+    min-width: 180px;
+    overflow: hidden;
+    direction: rtl;
+    animation: popIn .15s ease;
+  }
+  @keyframes popIn {
+    from { opacity:0; transform: scale(.95) translateY(-4px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+  .picker-header {
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: var(--light);
+    font-weight: 700;
+    letter-spacing: .5px;
+  }
+  .picker-item {
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #f0f0f0;
+    transition: filter .1s;
+  }
+  .picker-item:hover { filter: brightness(.92); }
+  .picker-clear {
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    border-top: 1px solid var(--border);
+  }
+  .picker-clear:hover { background: #fdecea; }
+  .picker-cancel {
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  .picker-cancel:hover { background: var(--light); }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  .footer-bar {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; padding: 16px 24px; background: var(--white);
+    border-top: 3px solid var(--navy);
+    flex-wrap: wrap;
+  }
+  .footer-line { height: 3px; width: 56px; background: var(--red); border-radius: 2px; }
+  .footer-heart { color: var(--red); font-size: 20px; }
+  .footer-text {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    cursor: pointer; padding: 2px 6px; border-radius: 4px;
+    border-bottom: 2px dashed transparent; transition: all .2s;
+  }
+  .footer-text:hover { border-color: var(--red); background: #fff5f5; }
+
+  /* ── LEGEND ───────────────────────────────────── */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    justify-content: center; padding: 14px 20px 20px;
+    background: var(--light);
+  }
+  .legend-item {
+    padding: 4px 14px; border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    border: 1.5px solid rgba(0,0,0,.08);
+  }
+
+  /* ── TOAST ────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+    background: var(--navy); color: var(--white);
+    padding: 10px 24px; border-radius: 30px;
+    font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 20px rgba(0,0,0,.25);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+    z-index: 9999;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-star">⚕️</div>
+    <div class="header-center">
+      <div id="titleWrap">
+        <div class="header-title" id="mainTitle" onclick="editText('mainTitle','titleInput','titleWrap')">
+          مواعيد الأحداث اليومية لأعضاء التحالف الطبي
+        </div>
+      </div>
+      <div class="header-divider">
+        <div class="divider-line"></div>
+        <div id="subtitleWrap">
+          <span class="header-subtitle" id="mainSubtitle" onclick="editText('mainSubtitle','subtitleInput','subtitleWrap')">
+            LOMITA MEDICAL ALLIANCE
+          </span>
+        </div>
+        <div class="divider-line"></div>
+      </div>
+    </div>
+    <div class="header-sep"></div>
+    <div class="logo-brand">Lomita</div>
+  </div>
+
+  <!-- TOOLBAR -->
+  <div class="toolbar">
+    <span>✏️ انقر على أي خلية للتعديل</span>
+    <button class="btn btn-primary" onclick="addRow()">+ إضافة صف</button>
+    <button class="btn btn-ghost" onclick="exportHTML()">💾 تصدير HTML</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <table id="scheduleTable">
+      <thead>
+        <tr>
+          <th class="time-col">⏰ الوقت</th>
+          <th>📅 السبت</th>
+          <th>📅 الأحد</th>
+          <th>📅 الإثنين</th>
+          <th>📅 الثلاثاء</th>
+          <th>📅 الأربعاء</th>
+          <th>📅 الخميس</th>
+          <th>📅 الجمعة</th>
+          <th class="del-col"></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER TEXT -->
+  <div class="footer-bar">
+    <div class="footer-line"></div>
+    <span class="footer-heart">♥</span>
+    <div id="footerWrap">
+      <span class="footer-text" id="footerText" onclick="editText('footerText','footerInput','footerWrap')">
+        نحو رعاية طبية متميزة وخدمة مجتمعية فاعلة
+      </span>
+    </div>
+    <span class="footer-heart">♥</span>
+    <div class="footer-line"></div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend" id="legend"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────
+//  EVENT TYPES
+// ─────────────────────────────────────────────
+const EVENT_TYPES = [
+  { label:"فعالية داخلية",     icon:"👥", bg:"#f0f2ff", color:"#1a1d2e" },
+  { label:"تدريب الجيش",       icon:"🎯", bg:"#e8f5e9", color:"#1b5e20" },
+  { label:"دورية ASF",         icon:"🛡️", bg:"#fff8e1", color:"#5d3a00" },
+  { label:"تدريب الشرطة",      icon:"🏅", bg:"#12163a", color:"#ffffff" },
+  { label:"ترقيات طبية",       icon:"🚑", bg:"#b71c1c", color:"#ffffff" },
+  { label:"ترقيات المسعفين",   icon:"🧑‍⚕️",bg:"#c62828", color:"#ffffff" },
+  { label:"تدريب مشترك",       icon:"🤝", bg:"#e3f2fd", color:"#0d47a1" },
+  { label:"فعالية مشتركة",     icon:"🤝", bg:"#e8eaf6", color:"#1a237e" },
+  { label:"تفتيش مشترك",       icon:"🔍", bg:"#f3e5f5", color:"#4a148c" },
+  { label:"مداهمة مشتركة",     icon:"⚡", bg:"#fce4ec", color:"#880e4f" },
+];
+
+const DAYS = 7; // Sat..Fri
+
+// ─────────────────────────────────────────────
+//  INITIAL DATA
+// ─────────────────────────────────────────────
+// rows[i] = { time, cells:[null|eventLabel x7] }
+const SAT=0,SUN=1,MON=2,TUE=3,WED=4,THU=5,FRI=6;
+
+function allDays(label){ return Array(7).fill(label); }
+function sparse(map){
+  const a = Array(7).fill(null);
+  Object.entries(map).forEach(([d,l])=>{ a[+d]=l; });
+  return a;
+}
+
+let rows = [
+  { time:"11:00 am", cells: allDays("فعالية داخلية") },
+  { time:"12:15 pm", cells: allDays("تدريب الجيش") },
+  { time:"2:15 pm",  cells: allDays("تدريب الجيش") },
+  { time:"2:20 pm",  cells: allDays("دورية ASF") },
+  { time:"4:20 pm",  cells: allDays("دورية ASF") },
+  { time:"4:50 pm",  cells: allDays("تدريب الجيش") },
+  { time:"6:00 pm",  cells: sparse({[TUE]:"تدريب الشرطة"}) },
+  { time:"6:15 pm",  cells: allDays("تدريب الجيش") },
+  { time:"6:20 pm",  cells: allDays("دورية ASF") },
+  { time:"7:15 pm",  cells: allDays("فعالية داخلية") },
+  { time:"8:30 pm",  cells: sparse({[THU]:"ترقيات المسعفين",[WED]:"ترقيات طبية",[MON]:"ترقيات المسعفين",[SUN]:"ترقيات طبية"}) },
+  { time:"9:30 pm",  cells: allDays("فعالية داخلية") },
+  { time:"10:30 pm", cells: sparse({[TUE]:"تدريب الشرطة",[SAT]:"تدريب الشرطة"}) },
+  { time:"11:30 pm", cells: sparse({[THU]:"تفتيش مشترك",[WED]:"تدريب مشترك",[MON]:"فعالية مشتركة",[SUN]:"مداهمة مشتركة"}) },
+  { time:"12:30 am", cells: allDays("دورية ASF") },
+  { time:"2:00 am",  cells: allDays("تدريب الجيش") },
+];
+
+// ─────────────────────────────────────────────
+//  OPEN PICKER STATE
+// ─────────────────────────────────────────────
+let openPicker = null; // { rowIdx, dayIdx, el }
+
+// ─────────────────────────────────────────────
+//  RENDER
+// ─────────────────────────────────────────────
+function render(){
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+
+  rows.forEach((row, ri) => {
+    const tr = document.createElement('tr');
+
+    // TIME CELL
+    const td0 = document.createElement('td');
+    td0.className = 'time-cell';
+    td0.title = 'انقر للتعديل';
+    td0.setAttribute('data-ri', ri);
+    td0.addEventListener('click', e => editTime(e, ri));
+    td0.textContent = row.time;
+    tr.appendChild(td0);
+
+    // EVENT CELLS
+    for(let di=0; di<DAYS; di++){
+      const td = document.createElement('td');
+      td.className = 'event-cell';
+      const label = row.cells[di];
+      if(label){
+        const ev = EVENT_TYPES.find(e=>e.label===label);
+        if(ev){
+          td.style.background = ev.bg;
+          td.style.color = ev.color;
+          td.textContent = ev.icon + ' ' + ev.label;
+        } else {
+          td.textContent = label;
+        }
+      } else {
+        td.classList.add('empty');
+        td.textContent = '+';
+      }
+      td.addEventListener('click', e => { e.stopPropagation(); openCellPicker(ri, di, td); });
+      tr.appendChild(td);
+    }
+
+    // DELETE ROW CELL
+    const tdDel = document.createElement('td');
+    tdDel.className = 'del-cell';
+    const btn = document.createElement('button');
+    btn.className = 'del-row-btn';
+    btn.title = 'حذف الصف';
+    btn.textContent = '×';
+    btn.addEventListener('click', ()=>deleteRow(ri));
+    tdDel.appendChild(btn);
+    tr.appendChild(tdDel);
+
+    tbody.appendChild(tr);
+  });
+
+  renderLegend();
+}
+
+// ─────────────────────────────────────────────
+//  LEGEND
+// ─────────────────────────────────────────────
+function renderLegend(){
+  const legend = document.getElementById('legend');
+  legend.innerHTML = '';
+  EVENT_TYPES.forEach(ev => {
+    const span = document.createElement('span');
+    span.className = 'legend-item';
+    span.style.background = ev.bg;
+    span.style.color = ev.color;
+    span.textContent = ev.icon + ' ' + ev.label;
+    legend.appendChild(span);
+  });
+}
+
+// ─────────────────────────────────────────────
+//  CELL PICKER
+// ─────────────────────────────────────────────
+function openCellPicker(ri, di, tdEl){
+  closeOpenPicker();
+
+  const picker = document.createElement('div');
+  picker.className = 'picker';
+
+  const hdr = document.createElement('div');
+  hdr.className = 'picker-header';
+  hdr.textContent = 'اختر نوع الحدث';
+  picker.appendChild(hdr);
+
+  EVENT_TYPES.forEach(ev => {
+    const item = document.createElement('div');
+    item.className = 'picker-item';
+    item.style.background = ev.bg;
+    item.style.color = ev.color;
+    item.textContent = ev.icon + ' ' + ev.label;
+    item.addEventListener('click', e => {
+      e.stopPropagation();
+      rows[ri].cells[di] = ev.label;
+      closeOpenPicker();
+      render();
+    });
+    picker.appendChild(item);
+  });
+
+  const clr = document.createElement('div');
+  clr.className = 'picker-clear';
+  clr.textContent = '🗑️ مسح الخلية';
+  clr.addEventListener('click', e => {
+    e.stopPropagation();
+    rows[ri].cells[di] = null;
+    closeOpenPicker();
+    render();
+  });
+  picker.appendChild(clr);
+
+  const cancel = document.createElement('div');
+  cancel.className = 'picker-cancel';
+  cancel.textContent = 'إلغاء';
+  cancel.addEventListener('click', e => { e.stopPropagation(); closeOpenPicker(); });
+  picker.appendChild(cancel);
+
+  tdEl.appendChild(picker);
+  openPicker = { el: picker };
+}
+
+function closeOpenPicker(){
+  if(openPicker){ openPicker.el.remove(); openPicker = null; }
+}
+
+document.addEventListener('click', closeOpenPicker);
+
+// ─────────────────────────────────────────────
+//  INLINE EDIT: TIME
+// ─────────────────────────────────────────────
+function editTime(e, ri){
+  e.stopPropagation();
+  const td = e.currentTarget;
+  if(td.querySelector('input')) return;
+  const orig = rows[ri].time;
+  td.textContent = '';
+  const inp = document.createElement('input');
+  inp.className = 'inline-input';
+  inp.style.width = '80px';
+  inp.style.fontSize = '12px';
+  inp.style.direction = 'ltr';
+  inp.value = orig;
+  td.appendChild(inp);
+  inp.focus(); inp.select();
+  const commit = ()=>{ rows[ri].time = inp.value || orig; render(); };
+  inp.addEventListener('blur', commit);
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') commit(); if(e.key==='Escape'){ rows[ri].time=orig; render(); } });
+}
+
+// ─────────────────────────────────────────────
+//  INLINE EDIT: HEADER / FOOTER TEXT
+// ─────────────────────────────────────────────
+function editText(spanId, inputId, wrapId){
+  const span = document.getElementById(spanId);
+  const wrap = document.getElementById(wrapId);
+  if(!span || !wrap) return;
+  const orig = span.textContent.trim();
+  const inp = document.createElement('input');
+  inp.className = 'inline-input';
+  inp.style.fontSize = window.getComputedStyle(span).fontSize;
+  inp.style.fontWeight = window.getComputedStyle(span).fontWeight;
+  inp.value = orig;
+  wrap.innerHTML = '';
+  wrap.appendChild(inp);
+  inp.focus(); inp.select();
+  const commit = ()=>{
+    const val = inp.value.trim() || orig;
+    wrap.innerHTML = '';
+    span.textContent = val;
+    span.id = spanId;
+    wrap.appendChild(span);
+  };
+  inp.addEventListener('blur', commit);
+  inp.addEventListener('keydown', e=>{ if(e.key==='Enter') inp.blur(); if(e.key==='Escape'){ inp.value=orig; inp.blur(); } });
+}
+
+// ─────────────────────────────────────────────
+//  ADD / DELETE ROW
+// ─────────────────────────────────────────────
+function addRow(){
+  rows.push({ time:"00:00 am", cells: Array(7).fill(null) });
+  render();
+  showToast('تمت إضافة صف جديد ✓');
+  // scroll to bottom
+  setTimeout(()=>{ document.getElementById('scheduleTable').scrollIntoView({behavior:'smooth',block:'end'}); },100);
+}
+
+function deleteRow(ri){
+  if(rows.length===1){ showToast('لا يمكن حذف الصف الأخير!'); return; }
+  rows.splice(ri, 1);
+  render();
+}
+
+// ─────────────────────────────────────────────
+//  EXPORT HTML
+// ─────────────────────────────────────────────
+function exportHTML(){
+  const html = '<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head><meta charset="UTF-8"><title>Lomita Schedule</title></head>\n<body>' + document.querySelector('.card').outerHTML + '</body></html>';
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'lomita-schedule.html';
+  a.click();
+  showToast('تم التصدير بنجاح 💾');
+}
+
+// ─────────────────────────────────────────────
+//  TOAST
+// ─────────────────────────────────────────────
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
